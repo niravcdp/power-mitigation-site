@@ -4,6 +4,39 @@ Static marketing site and HVAC replacement planner for Power Mitigation and
 Restoration Company LLC (metro Atlanta, GA). Plain HTML, CSS, and JavaScript —
 no build step, no framework.
 
+## Save locally and push to GitHub
+
+1. **Save locally.** Unzip this archive somewhere on your machine, e.g.
+   `~/Sites/power-mitigation-site`. It already contains a Git repository with an
+   initial commit on the `main` branch — no `git init` needed.
+
+2. **Push to GitHub.** Open a terminal in the unzipped folder and run the helper:
+
+   ```bash
+   # macOS / Linux / Git Bash / WSL
+   ./setup-github.sh
+   ```
+
+   - With the GitHub CLI installed (`gh`), that creates the repo and pushes in
+     one step.
+   - Already made an empty repo on github.com? Pass its URL instead:
+
+     ```bash
+     ./setup-github.sh https://github.com/<you>/power-mitigation-site.git
+     ```
+
+   Prefer to do it by hand (any OS, including plain Windows PowerShell)? The raw
+   commands are:
+
+   ```bash
+   git branch -M main
+   git remote add origin https://github.com/<you>/power-mitigation-site.git
+   git push -u origin main
+   ```
+
+Then connect it to Vercel (see **Deploy to Vercel** below) for auto-deploy on
+every push.
+
 ## Files
 
 | File | Purpose |
@@ -14,6 +47,7 @@ no build step, no framework.
 | `script.js` | Nav, scroll reveal, and the scripted chat assistant |
 | `planner.js` | Calculator engine + all pricing/incentive assumptions |
 | `vercel.json` | Clean-URL config (`/planner` instead of `/planner.html`) |
+| `setup-github.sh` | One-command helper to push this repo to GitHub |
 
 ## Local preview
 
